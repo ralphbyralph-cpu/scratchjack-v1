@@ -10,9 +10,11 @@
     "backgroundColor": "#04100b",
     "ios": {
       "icon": "./assets/images/icon.png",
+      "bundleIdentifier": "com.ralphbyralph.scratchjack",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.ralphbyralph.scratchjack",
       "adaptiveIcon": {
         "backgroundColor": "#061712",
         "foregroundImage": "./assets/images/icon.png"
