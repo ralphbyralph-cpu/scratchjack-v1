@@ -1,0 +1,38 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "display-p3:0.72852,0.56201,0.32397,1.00000",
+      "display-p3:0.18457,0.32104,0.58447,1.00000"
+    ]
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "SJ-cut copy.png",
+          "name" : "SJ-cut copy",
+          "position" : {
+            "scale" : 0.45,
+            "translation-in-points" : [
+              11.859375,
+              -3.8250000000000455
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.6
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.2
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "iOS"
+    ]
+  }
+}

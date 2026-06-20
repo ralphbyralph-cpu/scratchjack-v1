@@ -9,7 +9,7 @@ const CREST = require('@/assets/images/scratchjack-crest.webp');
 /** "SCRATCH" (white) + "JACK" (red), Anton. */
 export function Wordmark({ size = 32, style }: { size?: number; style?: TextStyle }) {
   return (
-    <Text style={[{ fontFamily: fonts.display, fontSize: size, letterSpacing: 0.5, lineHeight: size }, style]}>
+    <Text style={[{ fontFamily: fonts.display, fontSize: size, letterSpacing: 0.5 }, style]}>
       <Text style={{ color: '#fff' }}>SCRATCH</Text>
       <Text style={{ color: colors.red }}>JACK</Text>
     </Text>

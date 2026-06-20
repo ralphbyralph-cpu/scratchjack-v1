@@ -104,9 +104,9 @@ export default function RankingsScreen() {
 
         {/* Daily check-in */}
         <View style={styles.checkinRow}>
-          <View>
+          <View style={styles.checkinLeft}>
             <Text style={styles.checkinLabel}>DAILY CHECK-IN</Text>
-            <View style={{ flexDirection: 'row', gap: 6 }}>
+            <View style={styles.dotsRow}>
               {[1, 2, 3, 4, 5, 6, 7].map((n) => {
                 const done = n < TODAY || (n === TODAY && claimed);
                 const isToday = n === TODAY && !claimed;
@@ -206,7 +206,6 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: fonts.display,
     fontSize: 36,
-    lineHeight: 36 * 0.95,
     color: '#fff',
     textShadowColor: 'rgba(52,228,214,0.35)',
     textShadowRadius: 20,
@@ -269,12 +268,14 @@ const styles = StyleSheet.create({
   levelNum: { fontFamily: fonts.display, fontSize: 19, color: colors.textOnLight },
   playerTitle: { fontFamily: fonts.bodyExtraBold, fontSize: 16, color: '#fff' },
   playerXp: { fontFamily: fonts.mono, fontSize: 10, color: colors.muted, letterSpacing: 0.5, marginTop: 2 },
-  streakNum: { fontFamily: fonts.display, fontSize: 26, color: colors.redSoft, lineHeight: 26 },
+  streakNum: { fontFamily: fonts.display, fontSize: 26, color: colors.redSoft },
   streakLabel: { fontFamily: fonts.mono, fontSize: 9, color: colors.muted, letterSpacing: 1 },
   xpTrack: { height: 7, borderRadius: 99, backgroundColor: 'rgba(0,0,0,0.35)', overflow: 'hidden' },
   xpFill: { height: '100%', borderRadius: 99 },
   divider: { height: 1, backgroundColor: 'rgba(255,255,255,0.08)', marginTop: 14, marginBottom: 12 },
-  checkinRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  checkinRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  checkinLeft: { flex: 1, minWidth: 0, marginRight: 4 },
+  dotsRow: { flexDirection: 'row', justifyContent: 'space-between', maxWidth: 210 },
   checkinLabel: {
     fontFamily: fonts.mono,
     fontSize: 10,
@@ -282,11 +283,11 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     marginBottom: 7,
   },
-  dot: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  dot: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   dotToday: { backgroundColor: 'transparent', borderWidth: 2, borderColor: colors.gold },
   dotFuture: { backgroundColor: 'rgba(255,255,255,0.06)' },
   dotText: { fontFamily: fonts.monoBold, fontSize: 11 },
-  claim: { paddingVertical: 11, paddingHorizontal: 16, borderRadius: 12 },
+  claim: { paddingVertical: 11, paddingHorizontal: 14, borderRadius: 12 },
   claimText: { fontFamily: fonts.bodyExtraBold, fontSize: 12, color: colors.textOnLight },
   claimDone: { backgroundColor: 'rgba(56,224,138,0.15)', borderWidth: 1, borderColor: 'rgba(56,224,138,0.45)' },
   claimDoneText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.green },
@@ -305,7 +306,7 @@ const styles = StyleSheet.create({
   topBetHint: { fontFamily: fonts.mono, fontSize: 10, color: colors.cyan, letterSpacing: 1 },
   heroEyebrow: { fontFamily: fonts.mono, fontSize: 10, color: colors.cyan, letterSpacing: 1.5 },
   heroName: { fontFamily: fonts.display, fontSize: 25, color: '#fff', marginTop: 5, marginBottom: 14 },
-  heroStatValue: { fontFamily: fonts.display, fontSize: 24, lineHeight: 24 },
+  heroStatValue: { fontFamily: fonts.display, fontSize: 24 },
   heroStatLabel: { fontFamily: fonts.mono, fontSize: 9, color: colors.muted, letterSpacing: 0.5, marginTop: 3 },
   pill: {
     position: 'absolute',

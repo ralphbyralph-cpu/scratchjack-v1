@@ -80,7 +80,7 @@ export function StripeThumb({
 const styles = StyleSheet.create({
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: 18, paddingTop: 14, paddingBottom: 28 },
-  title: { fontFamily: fonts.display, fontSize: 36, lineHeight: 36 * 0.95, color: '#fff' },
+  title: { fontFamily: fonts.display, fontSize: 36, color: '#fff' },
   subtitle: {
     fontFamily: fonts.mono,
     fontSize: 11,

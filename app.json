@@ -9,9 +9,12 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#04100b",
     "ios": {
-      "icon": "./assets/images/icon.png",
+      "icon": "./assets/ScratchJack.icon",
       "bundleIdentifier": "com.ralphbyralph.scratchjack",
-      "supportsTablet": true
+      "supportsTablet": true,
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.ralphbyralph.scratchjack",
@@ -27,6 +30,7 @@
     },
     "plugins": [
       "expo-router",
+      "./plugins/withDisableScriptSandboxing",
       [
         "expo-splash-screen",
         {

@@ -76,12 +76,23 @@ export function ScratchCard({
     }
   };
 
+  // Keep the (stable) PanResponder pointed at the LATEST addPoint, so its handlers
+  // read the current layout size instead of the stale first-render closure (where
+  // size was {0,0} and every point was dropped). Termination/capture options stop
+  // the parent ScrollView from stealing the drag mid-scratch.
+  const addPointRef = useRef(addPoint);
+  addPointRef.current = addPoint;
+
   const responder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
+      onStartShouldSetPanResponderCapture: () => true,
       onMoveShouldSetPanResponder: () => true,
-      onPanResponderGrant: (e) => addPoint(e.nativeEvent.locationX, e.nativeEvent.locationY),
-      onPanResponderMove: (e) => addPoint(e.nativeEvent.locationX, e.nativeEvent.locationY),
+      onMoveShouldSetPanResponderCapture: () => true,
+      onPanResponderTerminationRequest: () => false,
+      onShouldBlockNativeResponder: () => true,
+      onPanResponderGrant: (e) => addPointRef.current(e.nativeEvent.locationX, e.nativeEvent.locationY),
+      onPanResponderMove: (e) => addPointRef.current(e.nativeEvent.locationX, e.nativeEvent.locationY),
     }),
   ).current;
 

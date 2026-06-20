@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   barTrack: { height: 4, borderRadius: 99, backgroundColor: 'rgba(0,0,0,0.35)', overflow: 'hidden' },
   barFill: { height: '100%', borderRadius: 99 },
   right: { alignItems: 'flex-end' },
-  ev: { fontFamily: fonts.display, fontSize: 18, lineHeight: 18 },
+  ev: { fontFamily: fonts.display, fontSize: 18 },
   evCaption: {
     fontFamily: fonts.mono,
     fontSize: 8,
